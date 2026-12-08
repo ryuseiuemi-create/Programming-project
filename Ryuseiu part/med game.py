@@ -2,6 +2,9 @@
 # Date: 2026/12/08
 # short description: Make a Mad lib game
 
+
+#just text
+
 print("===================================")
 print("       MAD LIBS: PYRAMID OF TREASURE")
 print("===================================")
