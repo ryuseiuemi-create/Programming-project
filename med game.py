@@ -1,0 +1,235 @@
+# Author: Ryusei Uemi
+# Date: 2026/12/08
+# short description: Make a Mad lib game
+
+print("===================================")
+print("       MAD LIBS: PYRAMID OF TREASURE")
+print("===================================")
+
+print("Mission:")
+print("Solve the 12 Mad Libs questions to obtain the lamp.")
+print("Use the lamp to discover the treasure hidden inside the pyramid!")
+print("")
+
+health = 100
+
+print("You have", health, "HP.")
+print("Each incorrect answer costs you 20 HP.")
+print("")
+
+# NOUN QUESTIONS
+print("========== NOUNS ==========")
+print("A noun is a person, place, animal, or thing.")
+print("")
+
+answer = input("Q1. What is the capital city of Japan? ")
+if answer == "tokyo":
+    print("Correct!")
+    noun_1 = answer
+else:
+    print("Wrong! The answer was tokyo.")
+    health = health - 20
+    noun_1 = "tokyo"
+
+print("HP:", health)
+print("")
+
+if health > 0:
+    answer = input("Q2. What is the largest planet in our solar system? ")
+    if answer == "jupiter":
+        print("Correct!")
+        noun_2 = answer
+    else:
+        print("Wrong! The answer was jupiter.")
+        health = health - 20
+        noun_2 = "jupiter"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q3. What animal is traditionally called the king of the jungle? ")
+    if answer == "lion":
+        print("Correct!")
+        noun_3 = answer
+    else:
+        print("Wrong! The answer was lion.")
+        health = health - 20
+        noun_3 = "lion"
+
+    print("HP:", health)
+    print("")
+
+# ADJECTIVE QUESTIONS
+if health > 0:
+    print("========== ADJECTIVES ==========")
+    print("An adjective describes a noun.")
+    print("")
+
+    answer = input("Q4. What is the opposite of hot? ")
+    if answer == "cold":
+        print("Correct!")
+        adjective_1 = answer
+    else:
+        print("Wrong! The answer was cold.")
+        health = health - 20
+        adjective_1 = "cold"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q5. What word describes someone who is not afraid? ")
+    if answer == "brave":
+        print("Correct!")
+        adjective_2 = answer
+    else:
+        print("Wrong! The answer was brave.")
+        health = health - 20
+        adjective_2 = "brave"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q6. What is the opposite of tiny? ")
+    if answer == "huge":
+        print("Correct!")
+        adjective_3 = answer
+    else:
+        print("Wrong! The answer was huge.")
+        health = health - 20
+        adjective_3 = "huge"
+
+    print("HP:", health)
+    print("")
+
+# VERB QUESTIONS
+if health > 0:
+    print("========== VERBS ==========")
+    print("A verb describes an action or state.")
+    print("")
+
+    answer = input("Q7. What do you do when you move faster than walking? ")
+    if answer == "run":
+        print("Correct!")
+        verb_1 = answer
+    else:
+        print("Wrong! The answer was run.")
+        health = health - 20
+        verb_1 = "run"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q8. What do you do to a door to allow yourself to enter? ")
+    if answer == "open":
+        print("Correct!")
+        verb_2 = answer
+    else:
+        print("Wrong! The answer was open.")
+        health = health - 20
+        verb_2 = "open"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q9. What do you do when you consume food? ")
+    if answer == "eat":
+        print("Correct!")
+        verb_3 = answer
+    else:
+        print("Wrong! The answer was eat.")
+        health = health - 20
+        verb_3 = "eat"
+
+    print("HP:", health)
+    print("")
+
+# ADVERB QUESTIONS
+if health > 0:
+    print("========== ADVERBS ==========")
+    print("An adverb describes how an action happens.")
+    print("")
+
+    answer = input("Q10. How do you move if you make almost no noise? ")
+    if answer == "quietly":
+        print("Correct!")
+        adverb_1 = answer
+    else:
+        print("Wrong! The answer was quietly.")
+        health = health - 20
+        adverb_1 = "quietly"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q11. How do you move if you are not moving fast? ")
+    if answer == "slowly":
+        print("Correct!")
+        adverb_2 = answer
+    else:
+        print("Wrong! The answer was slowly.")
+        health = health - 20
+        adverb_2 = "slowly"
+
+    print("HP:", health)
+    print("")
+
+if health > 0:
+    answer = input("Q12. How do you do something if you pay close attention to every detail? ")
+    if answer == "carefully":
+        print("Correct!")
+        adverb_3 = answer
+    else:
+        print("Wrong! The answer was carefully.")
+        health = health - 20
+        adverb_3 = "carefully"
+
+    print("HP:", health)
+    print("")
+
+# GAME RESULT
+print("===================================")
+
+if health <= 0:
+    print("GAME OVER!")
+    print("You ran out of HP and could not find the magic lamp.")
+
+else:
+    print("Congratulations!")
+    print("You found the magic lamp!")
+    print("Your final HP:", health)
+    print("")
+
+    print("Choose a story:")
+    print("1, 2, or 3")
+
+    p_random_number_in_3 = int(input("Enter a number: ")) % 3 + 1
+
+    if p_random_number_in_3 == 1:
+        print("")
+        print("========== STORY 1 ==========")
+        print("The", adjective_1, noun_1, "entered the pyramid.")
+        print("It decided to", verb_1, "towards a", adjective_2, noun_2, ".")
+        print("The", noun_3, "watched", adverb_1, "as the treasure appeared.")
+
+    elif p_random_number_in_3 == 2:
+        print("")
+        print("========== STORY 2 ==========")
+        print("Inside the pyramid, a", adjective_3, noun_3, "appeared.")
+        print("It began to", verb_2, "the door", adverb_2, ".")
+        print("Suddenly, the", adjective_1, noun_1, "started to", verb_3, "!")
+
+    else:
+        print("")
+        print("========== STORY 3 ==========")
+        print("A", adjective_2, noun_2, "was waiting inside the pyramid.")
+        print("The", noun_1, "decided to", verb_1, "very", adverb_3, ".")
+        print("At last, the", adjective_3, noun_3, "revealed the treasure!")
+
+print("")
+print("========== GAME END ==========")
