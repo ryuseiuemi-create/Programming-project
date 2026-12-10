@@ -2,20 +2,28 @@
 # Date: 2026/12/08
 # short description: Make a Mad lib game
 
+import os
+import sys
 
-#just text
+while True:
+    # Reset starting state at the beginning of every run
+    health = 100
+    inventory = []
 
 print("===================================")
 print(" Chapter 2 Solve the Puzzle to get the lamp")
 print("===================================")
 input("Press ENTER to start...")
 print("")
-os.system("cls")
+
+import os
 
 print("The pyramid is dark and difficult to see through. However, a message on the wall reveals that a magical"
       " lamp exists to guide you to the hidden treasure.")
 print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will operate to kill you")
 input("Press ENTER to continue...")
+
+os.system("cls")
 
 print("")
 print("Mission:")
@@ -37,19 +45,19 @@ input("Press ENTER to continue...")
 print("========== NOUNS ==========")
 print("A noun is a person, place, animal, or thing.")
 answer = input("Q1. What is the capital city of Egypt? ")
-if answer == "Cairo":
+if answer == "cairo":
     print("Correct!")
     noun_1 = answer
 
 elif answer.lower() == "skip":
     print("You skipped the question!")
     print("The correct answer was Cairo.")
-    noun_1 = "Cairo"
+    noun_1 = "cairo"
 
 else:
     print("Wrong! The answer was Cairo. you just got hit by an posion arrow!")
     health = health - 20
-    noun_1 = "Cairo"
+    noun_1 = "cairo"
 
 print("HP:", health)
 print("")
@@ -217,6 +225,14 @@ print("===================================")
 if health <= 0:
     print("GAME OVER! YOU DIED NO ONE REMEMBERS YOU!!!")
     print("You ran out of HP and could not find the magic lamp, and got killed by the traps. Better luck next time...")
+
+    play_again = input("\nDo you want to start over? (y/n): ").strip().lower()
+    if play_again == "n":
+        print("Closing system. Goodbye!")
+        sys.exit()
+    elif play_again != "y":
+        print("Thanks for playing!")
+        break
 
 else:
     print("Congratulations!")
