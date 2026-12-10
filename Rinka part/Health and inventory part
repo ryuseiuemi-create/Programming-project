@@ -3,7 +3,39 @@
 #Health, Inventory, and Help System
 
 hp = 100
-inventory = []
+status_file = "status.txt"
+
+
+# Loads items from status.txt (creates an empty file if it does not exist).
+def load_inventory(filename="status.txt"):
+    items = []
+    try:
+        file = open(filename, "r", encoding="utf-8")
+        for line in file:
+            item = line.strip()
+            if item != "" and item != "Empty" and item not in items:
+                items.append(item)
+        file.close()
+    except FileNotFoundError:
+        file = open(filename, "w", encoding="utf-8")
+        file.close()
+    return items
+
+
+# Saves the current inventory list to status.txt.
+def save_inventory(inventory, filename="status.txt"):
+    file = open(filename, "w", encoding="utf-8")
+    if len(inventory) == 0:
+        file.write("Empty\n")
+    else:
+        for item in inventory:
+            file.write(item + "\n")
+    file.close()
+
+
+inventory = load_inventory(status_file)
+
+
 # Displays the current HP as a visual bar and numeric value (0 to 100).
 def show_health_bar(hp, max_hp=100):
     if hp < 0:
@@ -15,6 +47,7 @@ def show_health_bar(hp, max_hp=100):
     bar = "#" * filled + "-" * empty
     print("HP: [" + bar + "] " + str(hp) + "/" + str(max_hp))
 
+
 # Reduces HP by 20 upon failure, prevents negative values, and shows the updated bar.
 def take_damage(hp, max_hp=100):
     hp = hp - 20
@@ -22,6 +55,7 @@ def take_damage(hp, max_hp=100):
         hp = 0
     show_health_bar(hp, max_hp)
     return hp
+
 
 # Prints all items currently stored in the player's inventory list.
 def show_inventory(inventory):
@@ -33,6 +67,7 @@ def show_inventory(inventory):
             print("- " + item)
     print("-----------------")
 
+
 # Displays both the current health bar and inventory list when 'help' is triggered.
 def show_help(hp, inventory):
     print("\n================ HELP ================")
@@ -40,6 +75,7 @@ def show_help(hp, inventory):
     show_health_bar(hp)
     show_inventory(inventory)
     print("======================================\n")
+
 
 # Replaces standard input() so typing 'help' shows status and re-asks the prompt.
 def get_player_input(prompt_text, hp, inventory):
@@ -49,7 +85,6 @@ def get_player_input(prompt_text, hp, inventory):
             show_help(hp, inventory)
         else:
             return user_input
-
 # --- Demo: How it works in the game ---
 print("=== Pyramid Adventure Demo Start ===")
 show_health_bar(hp)
@@ -72,4 +107,5 @@ show_inventory(inventory)
 # Type 'HELP' here to see HP 80/100 and '- Lamp', then the prompt repeats
 ans2 = get_player_input("Enter password (or type 'help'): ", hp, inventory)
 print("You entered:", ans2)
+
 
