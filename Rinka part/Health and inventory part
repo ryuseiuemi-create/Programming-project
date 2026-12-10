@@ -1,0 +1,46 @@
+hp = 100
+inventory = []
+
+def show_health_bar(hp, max_hp=100):
+    if hp < 0:
+        hp = 0
+    if hp > max_hp:
+        hp = max_hp
+    filled = hp // 10
+    empty = (max_hp // 10) - filled
+    bar = "#" * filled + "-" * empty
+    print("HP: [" + bar + "] " + str(hp) + "/" + str(max_hp))
+
+def take_damage(hp, max_hp=100):
+    hp = hp - 20
+    if hp < 0:
+        hp = 0
+    show_health_bar(hp, max_hp)
+    return hp
+
+
+def show_inventory(inventory):
+    print("--- INVENTORY ---")
+    if len(inventory) == 0:
+        print("Empty")
+    else:
+        for item in inventory:
+            print("- " + item)
+    print("-----------------")
+
+
+def show_help(hp, inventory):
+    print("\n================ HELP ================")
+    print("Type 'help' anytime to check your health and inventory.")
+    show_health_bar(hp)
+    show_inventory(inventory)
+    print("======================================\n")
+
+
+def get_player_input(prompt_text, hp, inventory):
+    while True:
+        user_input = input(prompt_text).strip()
+        if user_input.lower() == "help":
+            show_help(hp, inventory)
+        else:
+            return user_input
