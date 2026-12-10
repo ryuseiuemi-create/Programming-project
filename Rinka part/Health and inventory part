@@ -1,0 +1,75 @@
+#Description: Manages the player's health bar (max 100 HP, -20 per failure),
+#item inventory, and an anytime 'help' command to display current status.
+#Health, Inventory, and Help System
+
+hp = 100
+inventory = []
+# Displays the current HP as a visual bar and numeric value (0 to 100).
+def show_health_bar(hp, max_hp=100):
+    if hp < 0:
+        hp = 0
+    if hp > max_hp:
+        hp = max_hp
+    filled = hp // 10
+    empty = (max_hp // 10) - filled
+    bar = "#" * filled + "-" * empty
+    print("HP: [" + bar + "] " + str(hp) + "/" + str(max_hp))
+
+# Reduces HP by 20 upon failure, prevents negative values, and shows the updated bar.
+def take_damage(hp, max_hp=100):
+    hp = hp - 20
+    if hp < 0:
+        hp = 0
+    show_health_bar(hp, max_hp)
+    return hp
+
+# Prints all items currently stored in the player's inventory list.
+def show_inventory(inventory):
+    print("--- INVENTORY ---")
+    if len(inventory) == 0:
+        print("Empty")
+    else:
+        for item in inventory:
+            print("- " + item)
+    print("-----------------")
+
+# Displays both the current health bar and inventory list when 'help' is triggered.
+def show_help(hp, inventory):
+    print("\n================ HELP ================")
+    print("Type 'help' anytime to check your health and inventory.")
+    show_health_bar(hp)
+    show_inventory(inventory)
+    print("======================================\n")
+
+# Replaces standard input() so typing 'help' shows status and re-asks the prompt.
+def get_player_input(prompt_text, hp, inventory):
+    while True:
+        user_input = input(prompt_text).strip()
+        if user_input.lower() == "help":
+            show_help(hp, inventory)
+        else:
+            return user_input
+
+# --- Demo: How it works in the game ---
+print("=== Pyramid Adventure Demo Start ===")
+show_health_bar(hp)
+show_inventory(inventory)
+
+# Scene 1: Player fails a task and loses 20 HP
+print("\n[Scene 1: Trap triggered! You failed the task.]")
+hp = take_damage(hp)
+
+# Type 'help' here to see HP 80/100 and Empty inventory, then the prompt repeats
+ans1 = get_player_input("Choose 'left' or 'right' (or type 'help'): ", hp, inventory)
+print("You chose:", ans1)
+
+# Scene 2: Player collects the 'Lamp'
+print("\n[Scene 2: You found a Lamp!]")
+if "Lamp" not in inventory:
+    inventory.append("Lamp")
+show_inventory(inventory)
+
+# Type 'HELP' here to see HP 80/100 and '- Lamp', then the prompt repeats
+ans2 = get_player_input("Enter password (or type 'help'): ", hp, inventory)
+print("You entered:", ans2)
+
