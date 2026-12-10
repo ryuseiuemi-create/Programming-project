@@ -2,20 +2,17 @@ hp = 100  # Initial health points at the start of a run
 status_file = "status.txt"  # External text file used to persist inventory data
 
 
-# Loads saved items from status.txt (creates a new file if none exists yet).
-
-def load_inventory(filename="status.txt"):
+# Reads items from a text file using 'with open' 
+def load_inventory(file_name="status.txt"):
     items = []
-    try:
-        file = open(filename, "r", encoding="utf-8")
-        for line in file:
-            item = line.strip()
-            if item != "" and item != "Empty" and item not in items:
+    with open(file_name, "r", encoding="UTF-8") as f:
+        lines = f.readlines()
+
+    for line in lines:
+        item = line.strip()
+        if item != "" and item != "Empty":
+            if item not in items:
                 items.append(item)
-        file.close()
-    except FileNotFoundError:
-        file = open(filename, "w", encoding="utf-8")
-        file.close()
     return items
 
 
