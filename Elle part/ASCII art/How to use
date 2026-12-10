@@ -1,0 +1,73 @@
+# ASCII Art Module Documentation
+## How to use 
+from ascii_art import 
+(
+    show_title, show_save_loaded, show_character, show_entrance,
+    show_wall_puzzle, show_lamp, show_tablet, show_number_chart,
+    show_stone_tablet_found, show_door, show_treasure,
+    show_game_over, show_victory, show_goodbye
+)
+
+## Function Guide
+### Start of the Game 
+* show_title()
+  * When to call: Once at the very beginning when the program starts.
+  * Parameters: None.
+  * What it does: Prints the pyramid ASCII graphic and game title banner.
+
+* show_save_loaded(name)
+  * When to call: When a returning player loads an existing save file (for Member 4).
+  * Parameters: name (str) — The player's name (automatically padded/aligned up to 12 characters inside the box).
+  * Example: show_save_loaded("Elle")
+
+### Step 1: Story & Introduction
+* show_character()
+  * When to call: During the intro scene when introducing the player's role (the archaeologist).
+  * Parameters: None.
+* show_entrance()
+  * When to call: When the player arrives at the entrance of the pyramid tomb.
+  * Parameters: None.
+
+### Step 2: Lamp (Mad Libs Puzzle)
+* show_wall_puzzle()
+  * When to call: Right before presenting the fill-in-the-blank (Mad Libs) puzzle prompt on the wall.
+  * Parameters: None.
+* show_lamp()
+  * When to call: Immediately after the player solves the Mad Libs puzzle and "Lamp" is added to their inventory.
+  * Parameters: None.
+
+### Step 3: Stone Tablet (ASCII Code Puzzle)
+* show_tablet(code="52 49 51")
+  * When to call: When the player inspects the stone tablet clue.
+  * Parameters: code (str, optional) — Defaults to "52 49 51" (which decodes to 413). Member 3 can pass a custom code string if generating a dynamic or randomized password.
+  * Example: show_tablet("53 50 54")
+* show_number_chart()
+  * When to call: When the player asks for a hint on the stone tablet puzzle.
+  * Parameters: None.
+  * What it does: Uses a for loop and ord() to print digits '0' through '9' alongside their ASCII decimal values (48–57).
+* show_stone_tablet_found()
+  * When to call: Immediately after the player solves the cipher/puzzle and "Stone Tablet" is added to their inventory.
+  * Parameters: None.
+
+### Step 4: Treasure Door (Inventory-Dependent)
+* show_door(inventory)
+  * When to call: Whenever the player approaches or interacts with the final treasure door.
+  * Parameters: inventory (list of str) — The player's current inventory list.
+* Behavior (3 States):
+  1. If "Lamp" is not in inventory → Displays a dark screen ("It is too dark. You cannot see the door.").
+  2. If "Lamp" is in inventory, but "Stone Tablet" is not → Displays the locked door with unreadable symbols ("You can't read the lock...").
+  3. If both "Lamp" and "Stone Tablet" are in inventory → Displays the unlocked interface ready for password input.
+* show_treasure()
+  * When to call: After the player enters the correct password at the treasure door.
+  * Parameters: None.
+
+### Endings
+* show_game_over()
+  * When to call: When the player's health reaches 0.
+  * Parameters: None.
+* show_victory()
+  * When to call: When the player successfully escapes the pyramid with the treasure.
+  * Parameters: None.
+* show_goodbye()
+  * When to call: When the player types 'exit game' to save and quit.
+  * Parameters: None.
