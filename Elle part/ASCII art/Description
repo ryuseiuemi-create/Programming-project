@@ -1,73 +1,195 @@
-# ASCII Art Module Documentation
-## How to use 
-from ascii_art import 
-(
-    show_title, show_save_loaded, show_character, show_entrance,
-    show_wall_puzzle, show_lamp, show_tablet, show_number_chart,
-    show_stone_tablet_found, show_door, show_treasure,
-    show_game_over, show_victory, show_goodbye
-)
+# Author: Elle Cho
+# Date: 12.09
+# Short description: ASCII Art for the group project
 
-## Function Guide
-### Start of the Game 
-* show_title()
-  * When to call: Once at the very beginning when the program starts.
-  * Parameters: None.
-  * What it does: Prints the pyramid ASCII graphic and game title banner.
+# =========================================================
+# START OF THE GAME
+# =========================================================
+def show_title():
+#Title screen: shown once when the game starts
+    print(r"""
+                          /\
+                         /  \
+                        /    \
+                       /  /\  \
+                      /  /  \  \
+                     /  / () \  \
+                    /__/______\__\
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+               FIND THE TREASURE IN
+                THE PYRAMID TOMB
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    """)
+def show_save_loaded(name):
+#Shown when the player loads a previous save (Member 4)
+    print(rf"""
+        +-----------------------------+
+        |   SAVE FILE LOADED          |
+        |   Welcome back, {name:<12}|
+        +-----------------------------+
+    """)
+# =========================================================
+# STEP 1: STORY
+# =========================================================
+def show_character():
+#The main character (archaeologist)
+    print(r"""
+             _____
+            /_____\       <- explorer hat
+            ( o o )
+             \ - /
+          ____|_|____
+         /  |     |  \
+            |     |    [=] <- notebook
+            |_____|
+            /     \
+           /       \
+    """)
+def show_entrance():
+#Step 1: the door of the pyramid
+    print(r"""
+          ____________________________
+         |  ~~   ~~   ~~   ~~   ~~   |
+         |   ______________________  |
+         |  |   ONLY THE WISE      | |
+         |  |   WILL LEAVE ALIVE   | |
+         |  |______________________| |
+         |___________|    |__________|
+                     |    |
+         ............|    |............
+    """)
+# =========================================================
+# STEP 2: LAMP (Mad Libs puzzle)
+# =========================================================
+def show_wall_puzzle():
+#Step 2: the wall where the Mad Libs sentence appears
+    print(r"""
+         ##################################
+         #   ~  THE WALL SPEAKS ...  ~    #
+         #   Fill in the missing word     #
+         #            ______              #
+         ##################################
+    """)
+def show_lamp():
+#Step 2 success: the player gets the Lamp
+    print(r"""
+                  (
+                   )
+                  (_)
+              ____| |____
+             (___________)>
+                \_____/
+                /_____\
+          You found the LAMP!
+    """)
+# =========================================================
+# STEP 3: STONE TABLET
+# =========================================================
+def show_tablet(code="52 49 51"):
+#Step 3: the stone tablet with a secret code.
+# Member 3 can pass a different code, e.g. show_tablet("53 50 54")
+    print(rf"""
+          _____________________________
+         /                             \
+        |   1=49  2=50  3=51            |
+        |   4=52  5=53  6=54            |
+        |                               |
+        |   SECRET CODE: {code:<15}|
+        |_______________________________|
+    """)
+def show_number_chart():
+#Step 3 hint: prints numbers 0-9 and their ASCII codes with a for loop
+    print("+------ NUMBER CHART ------+")
+    for number in range(10):
+        character = str(number)
+        print(f"   '{character}' = {ord(character)}")
+    print("+--------------------------+")
+def show_stone_tablet_found():
+#Step 3 success: the player gets the Stone Tablet
+    print(r"""
+           _______________
+          /  ~  <>  ~  () \
+         |  ()  ~  <>  ~   |
+         |  ~  <>  ()  ~   |
+         |_________________|
+       You got the STONE TABLET!
+    """)
+# =========================================================
+# STEP 4: TREASURE DOOR (reacts to the inventory)
+# =========================================================
+def show_door(inventory):
+#Step 4: the door looks different depending on the items you have
+    if "Lamp" not in inventory:
+        print(r"""
+          . . . . . . . . . . . . .
+          .                       .
+          .     It is too dark.   .
+          .   You cannot see the  .
+          .         door.         .
+          . . . . . . . . . . . . .
+        """)
+    elif "Stone Tablet" not in inventory:
+        print(r"""
+           _____________________
+          |  ________________  |
+          | |  ?? ?? ?? ??   | |
+          | | You can't read | |
+          | |   the lock...  | |
+          | |________________| |
+          |____________________|
+        """)
+    else:
+        print(r"""
+           _____________________
+          |  ________________  |
+          | |  ( )      ( )  | |
+          | |  0101  0011    | |
+          | |  [ PASSWORD ]  | |
+          | |________________| |
+          |____________________|
+        """)
+def show_treasure():
+#Step 4 success: the treasure
+    print(r"""
+              ___________________
+             /  $   *   $   *    /|
+            /___________________/ |
+           |  ___   ___   ___  |  |
+           | | $ | | * | | $ | | /
+           |___________________|/
+          YOU FOUND THE TREASURE!
+    """)
+# =========================================================
+# ENDINGS
+# =========================================================
+def show_game_over():
+    """Health is 0"""
+    print(r"""
+             _______
+            /       \
+           |  X   X  |
+           |    ^    |
+            \  ===  /
+             |_____|
+           GAME  OVER
+    """)
+def show_victory():
+#The player escapes with the treasure
+    print(r"""
+         \   |   /
+          \  |  /       * * * * * * * *
+        --- (O) ---       YOU ESCAPED!
+          /  |  \       * * * * * * * *
+         /   |   \
+    """)
+def show_goodbye():
+#The player typed 'exit game'
+    print(r"""
+        +----------------------------+
+        |  Game closed.              |
+        |  Your progress is saved.   |
+        |  See you next time!        |
+        +----------------------------+
+    """)
 
-* show_save_loaded(name)
-  * When to call: When a returning player loads an existing save file (for Member 4).
-  * Parameters: name (str) — The player's name (automatically padded/aligned up to 12 characters inside the box).
-  * Example: show_save_loaded("Elle")
 
-### Step 1: Story & Introduction
-* show_character()
-  * When to call: During the intro scene when introducing the player's role (the archaeologist).
-  * Parameters: None.
-* show_entrance()
-  * When to call: When the player arrives at the entrance of the pyramid tomb.
-  * Parameters: None.
-
-### Step 2: Lamp (Mad Libs Puzzle)
-* show_wall_puzzle()
-  * When to call: Right before presenting the fill-in-the-blank (Mad Libs) puzzle prompt on the wall.
-  * Parameters: None.
-* show_lamp()
-  * When to call: Immediately after the player solves the Mad Libs puzzle and "Lamp" is added to their inventory.
-  * Parameters: None.
-
-### Step 3: Stone Tablet (ASCII Code Puzzle)
-* show_tablet(code="52 49 51")
-  * When to call: When the player inspects the stone tablet clue.
-  * Parameters: code (str, optional) — Defaults to "52 49 51" (which decodes to 413). Member 3 can pass a custom code string if generating a dynamic or randomized password.
-  * Example: show_tablet("53 50 54")
-* show_number_chart()
-  * When to call: When the player asks for a hint on the stone tablet puzzle.
-  * Parameters: None.
-  * What it does: Uses a for loop and ord() to print digits '0' through '9' alongside their ASCII decimal values (48–57).
-* show_stone_tablet_found()
-  * When to call: Immediately after the player solves the cipher/puzzle and "Stone Tablet" is added to their inventory.
-  * Parameters: None.
-
-### Step 4: Treasure Door (Inventory-Dependent)
-* show_door(inventory)
-  * When to call: Whenever the player approaches or interacts with the final treasure door.
-  * Parameters: inventory (list of str) — The player's current inventory list.
-* Behavior (3 States):
-  1. If "Lamp" is not in inventory → Displays a dark screen ("It is too dark. You cannot see the door.").
-  2. If "Lamp" is in inventory, but "Stone Tablet" is not → Displays the locked door with unreadable symbols ("You can't read the lock...").
-  3. If both "Lamp" and "Stone Tablet" are in inventory → Displays the unlocked interface ready for password input.
-* show_treasure()
-  * When to call: After the player enters the correct password at the treasure door.
-  * Parameters: None.
-
-### Endings
-* show_game_over()
-  * When to call: When the player's health reaches 0.
-  * Parameters: None.
-* show_victory()
-  * When to call: When the player successfully escapes the pyramid with the treasure.
-  * Parameters: None.
-* show_goodbye()
-  * When to call: When the player types 'exit game' to save and quit.
-  * Parameters: None.
