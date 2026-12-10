@@ -1,8 +1,10 @@
 #Description: Manages the player's health bar (max 100 HP, -20 per failure),
 #item inventory, and an anytime 'help' command to display current status.
+#Health, Inventory, and Help System
+
 hp = 100
 inventory = []
-
+# Displays the current HP as a visual bar and numeric value (0 to 100).
 def show_health_bar(hp, max_hp=100):
     if hp < 0:
         hp = 0
@@ -13,6 +15,7 @@ def show_health_bar(hp, max_hp=100):
     bar = "#" * filled + "-" * empty
     print("HP: [" + bar + "] " + str(hp) + "/" + str(max_hp))
 
+# Reduces HP by 20 upon failure, prevents negative values, and shows the updated bar.
 def take_damage(hp, max_hp=100):
     hp = hp - 20
     if hp < 0:
@@ -20,7 +23,7 @@ def take_damage(hp, max_hp=100):
     show_health_bar(hp, max_hp)
     return hp
 
-
+# Prints all items currently stored in the player's inventory list.
 def show_inventory(inventory):
     print("--- INVENTORY ---")
     if len(inventory) == 0:
@@ -30,7 +33,7 @@ def show_inventory(inventory):
             print("- " + item)
     print("-----------------")
 
-
+# Displays both the current health bar and inventory list when 'help' is triggered.
 def show_help(hp, inventory):
     print("\n================ HELP ================")
     print("Type 'help' anytime to check your health and inventory.")
@@ -38,7 +41,7 @@ def show_help(hp, inventory):
     show_inventory(inventory)
     print("======================================\n")
 
-
+# Replaces standard input() so typing 'help' shows status and re-asks the prompt.
 def get_player_input(prompt_text, hp, inventory):
     while True:
         user_input = input(prompt_text).strip()
