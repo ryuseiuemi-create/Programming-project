@@ -10,20 +10,23 @@ print(" Chapter 2      MAD LIBS: PYRAMID OF TREASURE")
 print("===================================")
 input("Press ENTER to start...")
 
+print("the pyramid is dark and hard to see, but on the wall shows a message that a lamp exist to guide to the treasure.")
+print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will kill you")
+input("Press ENTER to continue...")
+
 print("Mission:")
 print("Solve the 12 Mad Libs questions to obtain the lamp.")
 print("Use the lamp to discover the treasure hidden inside the pyramid!")
 print("")
 
-input("Press ENTER to start...")
-
-print("the pyramid is dark and hard to see, but on the wall shows a message that a lamp exist to guide to the treasure.")
-print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will kill you")
 input("Press ENTER to continue...")
 health = 100
 
+inventory = []
+
 print("You have", health, "HP.")
-print("Each incorrect answer costs you 20 HP.")
+print("Your inventory is empty.")
+print("Each incorrect answer costs you 20 HP. and 0 HP means you have died.")
 print("")
 input("Press ENTER to continue...")
 
@@ -39,7 +42,7 @@ if answer == "Cairo":
 else:
     print("Wrong! The answer was Cairo. you just got hit by an posion arrow!")
     health = health - 20
-    noun_1 = "tokyo"
+    noun_1 = "Cairo"
 
 print("HP:", health)
 print("")
@@ -240,7 +243,16 @@ else:
         print("A", adjective_2, noun_2, "was waiting inside the pyramid.")
         print("The", noun_1, "decided to", verb_1, "very", adverb_3, ".")
         print("At last, the", adjective_3, noun_3, "revealed the treasure!")
+
 print("")
 input("Press ENTER to continue...")
-print("the gate opened for the hidden lamp. GOOD LUCK on your next journery.")
+print("the gate opened for the hidden lamp.")
+
+print("")
+print("You discovered a mysterious lamp!")
+inventory.append("Magic Lamp")
+
+print("========== INVENTORY ==========")
+print("You collected:", inventory)
+
 print("========== GAME END ==========")
