@@ -1,12 +1,9 @@
-#Description: Manages the player's health bar (max 100 HP, -20 per failure),
-#item inventory, and an anytime 'help' command to display current status.
-#Health, Inventory, and Help System
-
-hp = 100
-status_file = "status.txt"
+hp = 100  # Initial health points at the start of a run
+status_file = "status.txt"  # External text file used to persist inventory data
 
 
-# Loads items from status.txt (creates an empty file if it does not exist).
+# Loads saved items from status.txt (creates a new file if none exists yet).
+
 def load_inventory(filename="status.txt"):
     items = []
     try:
@@ -85,27 +82,17 @@ def get_player_input(prompt_text, hp, inventory):
             show_help(hp, inventory)
         else:
             return user_input
+
 # --- Demo: How it works in the game ---
-print("=== Pyramid Adventure Demo Start ===")
+inventory = load_inventory(status_file)
 show_health_bar(hp)
 show_inventory(inventory)
 
-# Scene 1: Player fails a task and loses 20 HP
-print("\n[Scene 1: Trap triggered! You failed the task.]")
 hp = take_damage(hp)
+ans = get_player_input("Type 'help' or any text: ", hp, inventory)
+print("Input:", ans)
 
-# Type 'help' here to see HP 80/100 and Empty inventory, then the prompt repeats
-ans1 = get_player_input("Choose 'left' or 'right' (or type 'help'): ", hp, inventory)
-print("You chose:", ans1)
-
-# Scene 2: Player collects the 'Lamp'
-print("\n[Scene 2: You found a Lamp!]")
 if "Lamp" not in inventory:
     inventory.append("Lamp")
 show_inventory(inventory)
-
-# Type 'HELP' here to see HP 80/100 and '- Lamp', then the prompt repeats
-ans2 = get_player_input("Enter password (or type 'help'): ", hp, inventory)
-print("You entered:", ans2)
-
-
+print("Loaded:", load_inventory(status_file))
