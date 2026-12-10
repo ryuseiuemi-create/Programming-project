@@ -1,3 +1,5 @@
+#Description: Manages the player's health bar (max 100 HP, -20 per failure),
+#item inventory, and an anytime 'help' command to display current status.
 hp = 100
 inventory = []
 
