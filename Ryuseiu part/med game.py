@@ -6,31 +6,38 @@
 #just text
 
 print("===================================")
-print("       MAD LIBS: PYRAMID OF TREASURE")
+print(" Chapter 2      MAD LIBS: PYRAMID OF TREASURE")
 print("===================================")
+input("Press ENTER to start...")
 
 print("Mission:")
 print("Solve the 12 Mad Libs questions to obtain the lamp.")
 print("Use the lamp to discover the treasure hidden inside the pyramid!")
 print("")
 
+input("Press ENTER to start...")
+
+print("the pyramid is dark and hard to see, but on the wall shows a message that a lamp exist to guide to the treasure.")
+print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will kill you")
+input("Press ENTER to continue...")
 health = 100
 
 print("You have", health, "HP.")
 print("Each incorrect answer costs you 20 HP.")
 print("")
+input("Press ENTER to continue...")
 
 # NOUN QUESTIONS
 print("========== NOUNS ==========")
 print("A noun is a person, place, animal, or thing.")
 print("")
 
-answer = input("Q1. What is the capital city of Japan? ")
-if answer == "tokyo":
+answer = input("Q1. What is the capital city of Egypt? ")
+if answer == "Cairo":
     print("Correct!")
     noun_1 = answer
 else:
-    print("Wrong! The answer was tokyo.")
+    print("Wrong! The answer was Cairo. you just got hit by an posion arrow!")
     health = health - 20
     noun_1 = "tokyo"
 
@@ -43,7 +50,7 @@ if health > 0:
         print("Correct!")
         noun_2 = answer
     else:
-        print("Wrong! The answer was jupiter.")
+        print("Wrong! The answer was jupiter. You took a bullet shot from the trap. NOW YOUR BLEEDING")
         health = health - 20
         noun_2 = "jupiter"
 
@@ -56,7 +63,7 @@ if health > 0:
         print("Correct!")
         noun_3 = answer
     else:
-        print("Wrong! The answer was lion.")
+        print("Wrong! The answer was lion. YOU GOT STABBED BY AN ARROW MADE BY LION TEETH")
         health = health - 20
         noun_3 = "lion"
 
@@ -199,16 +206,16 @@ if health > 0:
 print("===================================")
 
 if health <= 0:
-    print("GAME OVER!")
-    print("You ran out of HP and could not find the magic lamp.")
+    print("GAME OVER! YOU DIED NO ONE REMEMBERS YOU!!!")
+    print("You ran out of HP and could not find the magic lamp, and got killed by the traps. Better luck next time...")
 
 else:
     print("Congratulations!")
-    print("You found the magic lamp!")
+    print("You found the hidden message to get the lamp")
     print("Your final HP:", health)
     print("")
 
-    print("Choose a story:")
+    print("Choose a story to find out the hidden message:")
     print("1, 2, or 3")
 
     p_random_number_in_3 = int(input("Enter a number: ")) % 3 + 1
@@ -233,6 +240,7 @@ else:
         print("A", adjective_2, noun_2, "was waiting inside the pyramid.")
         print("The", noun_1, "decided to", verb_1, "very", adverb_3, ".")
         print("At last, the", adjective_3, noun_3, "revealed the treasure!")
-
 print("")
+input("Press ENTER to continue...")
+print("the gate opened for the hidden lamp. GOOD LUCK on your next journery.")
 print("========== GAME END ==========")
