@@ -6,16 +6,20 @@
 #just text
 
 print("===================================")
-print(" Chapter 2      MAD LIBS: PYRAMID OF TREASURE")
+print(" Chapter 2 Solve the Puzzle to get the lamp")
 print("===================================")
 input("Press ENTER to start...")
+print("")
+os.system("cls")
 
-print("the pyramid is dark and hard to see, but on the wall shows a message that a lamp exist to guide to the treasure.")
-print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will kill you")
+print("The pyramid is dark and difficult to see through. However, a message on the wall reveals that a magical"
+      " lamp exists to guide you to the hidden treasure.")
+print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will operate to kill you")
 input("Press ENTER to continue...")
 
+print("")
 print("Mission:")
-print("Solve the 12 Mad Libs questions to obtain the lamp.")
+print("Solve the 12  questions to obtain the lamp.")
 print("Use the lamp to discover the treasure hidden inside the pyramid!")
 print("")
 
@@ -25,20 +29,23 @@ health = 100
 inventory = []
 
 print("You have", health, "HP.")
-print("Your inventory is empty.")
-print("Each incorrect answer costs you 20 HP. and 0 HP means you have died.")
+print("Your inventory is empty.Each incorrect answer costs you 20 HP. and 0 HP means you have died.")
 print("")
 input("Press ENTER to continue...")
 
 # NOUN QUESTIONS
 print("========== NOUNS ==========")
 print("A noun is a person, place, animal, or thing.")
-print("")
-
 answer = input("Q1. What is the capital city of Egypt? ")
 if answer == "Cairo":
     print("Correct!")
     noun_1 = answer
+
+elif answer.lower() == "skip":
+    print("You skipped the question!")
+    print("The correct answer was Cairo.")
+    noun_1 = "Cairo"
+
 else:
     print("Wrong! The answer was Cairo. you just got hit by an posion arrow!")
     health = health - 20
@@ -78,7 +85,6 @@ if health > 0:
     print("========== ADJECTIVES ==========")
     print("An adjective describes a noun.")
     print("")
-
     answer = input("Q4. What is the opposite of hot? ")
     if answer == "cold":
         print("Correct!")
