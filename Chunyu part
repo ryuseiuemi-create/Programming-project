@@ -5,7 +5,7 @@
 # Author: FAN Chunyu
 # PBL Project - Step 3: Claiming the Stone Tablet
 
-def stoneTabletPuzzle(health, inventory):
+def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
     print("\n========== STEP 3: STONE TABLET ==========")
     print("With the lamp, you discover an ancient stone tablet.")
 
@@ -20,13 +20,9 @@ def stoneTabletPuzzle(health, inventory):
     print("Decode this message:", code)
 
     while health > 0:
-        answer = input("Enter the secret code: ").strip()
+        answer = get_player_input("Enter the secret code: ", health, inventory)
 
-        if answer.lower() == "help":
-            print("HP:", health)
-            print("Inventory:", inventory)
-
-        elif answer.lower() == "exit game":
+        if answer.lower() == "exit game":
             return health, "", True
 
         elif answer == secret:
@@ -34,24 +30,31 @@ def stoneTabletPuzzle(health, inventory):
 
             if "Stone Tablet" not in inventory:
                 inventory.append("Stone Tablet")
+            save_inventory(inventory, file_name)
 
             return health, secret, False
 
         else:
-            health = max(0, health - 20)
             print("Wrong! You lost 20 HP.")
-            print("HP:", health)
+            health = take_damage(health)
 
     print("GAME OVER!")
     return health, "", False
 
 
 if __name__ == "__main__":
-    health = 100
-    inventory = ["Lamp"]
+    health = hp
+    inventory = load_inventory(status_file)
 
-    health, secret_word, exit_game = stoneTabletPuzzle(health, inventory)
+    if "Lamp" not in inventory:
+        inventory.append("Lamp")
+
+    show_health_bar(health)
+    show_inventory(inventory)
+
+    health, secret_word, exit_game = stoneTabletPuzzle(health, inventory, status_file)
 
     print("\nFinal HP:", health)
-    print("Inventory:", inventory)
+    show_inventory(inventory)
     print("Secret code:", secret_word)
+    print("Exit game:", exit_game)
