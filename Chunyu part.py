@@ -1,11 +1,14 @@
 # Author: FAN Chunyu
-# Date: 2026/10/13
-# Short description:
-
-# Author: FAN Chunyu
 # PBL Project - Step 3: Claiming the Stone Tablet
 
+from health_inventory import get_player_input, take_damage, save_inventory
+from ascii_art import show_tablet, show_number_chart, show_stone_tablet_found
+
+
 def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
+    if health <= 0:
+        return health, "", False
+
     print("\n========== STEP 3: STONE TABLET ==========")
     print("With the lamp, you discover an ancient stone tablet.")
 
@@ -17,20 +20,28 @@ def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
     for number in code:
         secret += chr(number)
 
-    print("Decode this message:", code)
+    show_tablet("51 49 54")
+    print("Type 'hint' to see the ASCII number chart.")
 
     while health > 0:
-        answer = get_player_input("Enter the secret code: ", health, inventory)
+        answer = get_player_input(
+            "Enter the secret code: ", health, inventory
+        )
 
         if answer.lower() == "exit game":
             return health, "", True
+
+        elif answer.lower() == "hint":
+            show_number_chart()
 
         elif answer == secret:
             print("Correct! You found the Stone Tablet!")
 
             if "Stone Tablet" not in inventory:
                 inventory.append("Stone Tablet")
+
             save_inventory(inventory, file_name)
+            show_stone_tablet_found()
 
             return health, secret, False
 
@@ -40,21 +51,3 @@ def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
 
     print("GAME OVER!")
     return health, "", False
-
-
-if __name__ == "__main__":
-    health = hp
-    inventory = load_inventory(status_file)
-
-    if "Lamp" not in inventory:
-        inventory.append("Lamp")
-
-    show_health_bar(health)
-    show_inventory(inventory)
-
-    health, secret_word, exit_game = stoneTabletPuzzle(health, inventory, status_file)
-
-    print("\nFinal HP:", health)
-    show_inventory(inventory)
-    print("Secret code:", secret_word)
-    print("Exit game:", exit_game)
