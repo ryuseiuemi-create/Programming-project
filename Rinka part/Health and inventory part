@@ -1,8 +1,11 @@
-hp = 100  # Initial health points at the start of a run
-status_file = "status.txt"  # External text file used to persist inventory data
+
+#Health, Inventory, and Help System
+
+hp = 100
+status_file = "status.txt"
 
 
-# Reads items from a text file using 'with open' 
+# Reads items from a text file using 'with open'
 def load_inventory(file_name="status.txt"):
     items = []
     with open(file_name, "r", encoding="UTF-8") as f:
@@ -18,13 +21,12 @@ def load_inventory(file_name="status.txt"):
 
 # Saves the current inventory list to status.txt.
 def save_inventory(inventory, filename="status.txt"):
-    file = open(filename, "w", encoding="utf-8")
-    if len(inventory) == 0:
-        file.write("Empty\n")
-    else:
-        for item in inventory:
-            file.write(item + "\n")
-    file.close()
+    with open(filename, "w", encoding="UTF-8") as f:
+        if len(inventory) == 0:
+            f.write("Empty") #If there is no item then write Empty
+        else:
+            for item in inventory:
+                f.write(item + "\n") # Add item and space between next item
 
 
 inventory = load_inventory(status_file)
@@ -79,15 +81,15 @@ def get_player_input(prompt_text, hp, inventory):
             show_help(hp, inventory)
         else:
             return user_input
-
-# --- Demo: How it works in the game ---
+        
+# Demo: How it works in the game
 inventory = load_inventory(status_file)
 show_health_bar(hp)
 show_inventory(inventory)
 
 hp = take_damage(hp)
-ans = get_player_input("Type 'help' or any text: ", hp, inventory)
-print("Input:", ans)
+answer = get_player_input("Type 'help' or next: ", hp, inventory) #Please change whaterever you want
+print("Input:", answer)
 
 if "Lamp" not in inventory:
     inventory.append("Lamp")

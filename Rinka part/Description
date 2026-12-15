@@ -1,0 +1,7 @@
+Inventory, and Help System
+
+This module manages the player's health (hp), item collection (inventory), and status display throughout the game.
+
+Players start with 100 HP and lose 20 HP upon failing a task, while collected key items ("Lamp", "Stone Tablet", and "Treasure") are stored in the inventory list.
+
+By replacing standard input() calls with get_player_input(), players can type "help" at any point in the game to view their current health bar and inventory without interrupting gameplay.
