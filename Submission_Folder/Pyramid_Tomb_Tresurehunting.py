@@ -1,5 +1,6 @@
 from Tresure_Deciphering import
 from stone_tablet import
+from medgame import
 
 while True:
     key_list = treasure_keys()
