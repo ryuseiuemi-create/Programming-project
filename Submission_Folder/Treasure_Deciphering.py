@@ -58,32 +58,6 @@ def inherit_record(name, match, saved_data):
                 print("Please enter y or n")
     return "n"
 
-def read_hp():
-    '''Read the HP from Status.txt'''
-    record = []
-    with open("Status.txt", "r", encoding="UTF-8") as history:
-        for line in history:
-            if line.strip():
-                record.append(line.strip())
-    HP = int(record[-1].split("=")[1].strip())
-    return HP
-
-def deduct_hp():
-    '''Subtract 10 HP and update Status.txt'''
-    with open("Status.txt", "r", encoding="UTF-8") as status:
-        record = status.readlines()
-
-    for i in range(len(record) - 1, -1, -1):
-        if record[i].strip():
-            key, value = record[i].split("=", 1)
-            HP = int(value.strip())
-            HP -= 10
-            record[i] = f"{key.strip()} = {HP}\n"
-            break
-
-    with open("Status.txt", "w", encoding="UTF-8") as status:
-        status.writelines(record)
-
 def unlock_treasure_door(key_list):
     '''Check the passcode and unlock the treasure door'''
     while True:
