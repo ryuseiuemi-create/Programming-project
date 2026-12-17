@@ -1,3 +1,6 @@
+from Tresure_Deciphering import
+
+
 while True:
     key_list = treasure_keys()
     name = input("Enter your name!: ")
