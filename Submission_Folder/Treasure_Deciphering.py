@@ -84,6 +84,19 @@ def deduct_hp():
     with open("Status.txt", "w", encoding="UTF-8") as status:
         status.writelines(record)
 
+def unlock_treasure_door(key_list):
+    '''Check the passcode and unlock the treasure door'''
+    while True:
+        treasure_door_guess = input("Enter a passcode: ")
+
+        if key_list[2] == treasure_door_guess:
+            print("Passcode match!")
+            print("You claimed a treasure! You Win!")
+            break
+        else:
+            print("The door did not open... Try again!")
+            print("-10 HP")
+            deduct_hp()
 
 def ask_replay():
     '''Ask whether the player wants to play again'''
