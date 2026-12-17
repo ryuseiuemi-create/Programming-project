@@ -1,5 +1,5 @@
 from Tresure_Deciphering import
-
+from stone_tablet import
 
 while True:
     key_list = treasure_keys()
