@@ -1,3 +1,4 @@
+
 # Author: FAN Chunyu
 # PBL Project - Step 3: Claiming the Stone Tablet
 
@@ -11,6 +12,8 @@ def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
 
     print("\n========== STEP 3: STONE TABLET ==========")
     print("With the lamp, you discover an ancient stone tablet.")
+    print("Suddenly, the stone door closes behind you.")
+    print("You are trapped inside the chamber!")
 
     print("Some kind of code is written on the Stone Tablet: 1 = 49, 2 = 50, 3 = 51, 4 = 52, 5 = 53, 6 = 54")
 
@@ -43,7 +46,25 @@ def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
             save_inventory(inventory, file_name)
             show_stone_tablet_found()
 
-            return health, secret, False
+            print("The door is still locked.")
+            print("You notice a tablet-shaped slot on the door.")
+            print("Type 'use stone tablet' to open the door.")
+
+            while True:
+                action = get_player_input(
+                    "What would you like to do? ", health, inventory
+                ).lower()
+
+                if action == "exit game":
+                    return health, "", True
+
+                elif action == "use stone tablet" and "Stone Tablet" in inventory:
+                    print("You place the Stone Tablet into the slot.")
+                    print("The stone door opens. You escaped the chamber!")
+                    return health, secret, False
+
+                else:
+                    print("The door is still locked. Try using the Stone Tablet.")
 
         else:
             print("Wrong! You lost 20 HP.")
