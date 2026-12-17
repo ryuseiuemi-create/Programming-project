@@ -1,5 +1,0 @@
-import os
-
-from health_inventory import *
-from stone_tablet import *
-from ascii_art import *
