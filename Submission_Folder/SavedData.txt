@@ -1,1 +1,9 @@
+Oki:
+Highest Record:HP = 70
+Game Cleared = 3
+Game Failed = 0
 
+John:
+Highest Record:HP = 30
+Game Cleared = 1
+Game Failed = 0
