@@ -1,6 +1,16 @@
-from Tresure_Deciphering import
-from stone_tablet import
-from medgame import
+from Submission_Folder import stone_tablet
+from Treasure_Deciphering import (
+    treasure_keys, load_saved_data, player_check, inherit_record,
+    unlock_treasure_door, read_hp, update_record, show_score,
+    save_game_data, ask_replay
+)
+from stone_tablet import stoneTabletPuzzle
+from Medgame import lamp_puzzle
+from Health_Bar_Inventory import GameExit, save_status
+from ASCII_art import (
+    show_title, show_character, show_entrance, show_save_loaded,
+    show_door, show_treasure, show_game_over, show_victory, show_goodbye
+)
 
 while True:
     key_list = treasure_keys()
