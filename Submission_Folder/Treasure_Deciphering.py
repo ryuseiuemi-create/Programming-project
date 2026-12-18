@@ -114,3 +114,14 @@ def update_record(name, saved_data, HP, inherit_choice):
         saved_data[name]["Game Failed"] += 1
 
     return saved_data
+
+def show_score(name, saved_data, HP):
+    '''Display the player's score'''
+
+    print("========== SCORE ==========")
+    print("Player:", name)
+    print("Final HP:", HP)
+    print("Highest Record:HP =", saved_data[name]["Highest Record:HP"])
+    print("Game Cleared =", saved_data[name]["Game Cleared"])
+    print("Game Failed =", saved_data[name]["Game Failed"])
+    print("===========================")
