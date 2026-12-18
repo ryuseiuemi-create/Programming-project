@@ -2,7 +2,6 @@ from Health_Bar_Inventory import*
 from ASCII_art import*
 
 def chapter_2(health, inventory):
-      
     print("===================================")
     print(" Chapter 2 Solve the Puzzle to get the lamp")
     print("===================================")
@@ -35,7 +34,7 @@ def chapter_2(health, inventory):
     get_player_input("Press ENTER to continue...", health, inventory)
 
     # NOUN QUESTIONS
-
+      
     print("========== NOUNS ==========")
     print("A noun is a person, place, animal, or thing.")
 
