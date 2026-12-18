@@ -1,11 +1,8 @@
 #Health, Inventory, and Help System
 
-hp = 100
-status_file = "status.txt"
-
 
 # Reads items from a text file using 'with open'
-def load_inventory(file_name="status.txt"):
+def load_inventory(file_name="Status.txt"):
     items = []
     with open(file_name, "r", encoding="UTF-8") as f:
         lines = f.readlines()
@@ -18,17 +15,14 @@ def load_inventory(file_name="status.txt"):
     return items
 
 
-# Saves the current inventory list to status.txt.
-def save_inventory(inventory, filename="status.txt"):
+# Saves the current inventory list to Status.txt.
+def save_inventory(inventory, filename="Status.txt"):
     with open(filename, "w", encoding="UTF-8") as f:
         if len(inventory) == 0:
             f.write("Empty") #If there is no item then write Empty
         else:
             for item in inventory:
                 f.write(item + "\n") # Add item and space between next item
-
-
-inventory = load_inventory(status_file)
 
 
 # Displays the current HP as a visual bar and numeric value (0 to 100).
