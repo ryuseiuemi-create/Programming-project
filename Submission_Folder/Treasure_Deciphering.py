@@ -125,3 +125,9 @@ def save_game_data(saved_data):
             for key in saved_data[name]:
                 f.write(key + " = " + str(saved_data[name][key]) + "\n")
             f.write("\n")
+
+def show_introduction(file_name="Introduction.txt"):
+    '''show introduction from Introduction.txt'''
+    with open(file_name, "r", encoding="UTF-8") as f:
+        introduction = f.read()
+    print(introduction)
