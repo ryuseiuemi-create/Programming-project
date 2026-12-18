@@ -33,13 +33,12 @@ while True:
 
     elif all(item in inventory for item in ["Magic Lamp", "Stone Tablet", "Treasure"]):
         show_victory()
-
-    HP = read_hp()
-
+        
     saved_data = update_record(name, saved_data, HP, inherit_choice)
 
     show_score(name, saved_data, HP)
     save_game_data(saved_data)
 
-    if ask_replay() == False:
+    if ask_replay() == "exit game":
         break
+        
