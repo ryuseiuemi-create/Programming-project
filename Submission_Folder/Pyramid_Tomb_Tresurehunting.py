@@ -8,6 +8,7 @@ while True:
     HP = 100
     inventory = []
     key_list = treasure_keys()
+    show_title()
     name = input("Enter your name!: ")
     match = player_check()
     saved_data = load_saved_data()
