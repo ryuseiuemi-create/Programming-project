@@ -1,1 +1,41 @@
 
+Welcome, adventurer!
+
+You are an archaeologist and treasure hunter
+exploring an ancient pyramid.
+
+According to the rumors, a priceless treasure
+is hidden deep within the pyramid.
+
+You must solve mysterious puzzles and 
+decipher secret ASCII codes to earn the treasure.
+
+=================== OBJECTIVE ===================
+
+Find the hidden treasure and escape from the pyramid
+by collecting the following three items:
+
+1. Magic Lamp
+2. Stone Tablet
+3. Treasure
+
+=================== GAME RULES ==================
+
+- You start the game with 100 HP.
+- Each incorrect answer costs you 20 HP.
+- If your HP reaches 0, the game is over.
+- Type 'help' during the puzzles to check your
+  health and inventory.
+- Collect all three items to clear the game.
+- Type 'Continue' after the game to play again.
+- Type 'Exit game' after the game to quit.
+
+================================================
+
+Use your knowledge, solve the puzzles, and uncover
+the secrets of the ancient pyramid.
+
+Will you escape with the treasure,
+or remain trapped inside forever?
+
+Good luck, adventurer!
