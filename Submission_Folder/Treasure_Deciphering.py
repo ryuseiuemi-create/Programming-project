@@ -62,6 +62,7 @@ def inherit_record(name, match, saved_data):
 
 def unlock_treasure_door(key_list, health, inventory):
     '''Check the passcode and unlock the treasure door'''
+    show_door(inventory)
     while health > 0:
         treasure_door_guess = get_player_input("Enter a passcode: ", health, inventory)
 
