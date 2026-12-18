@@ -60,8 +60,7 @@ def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
                 elif action == "use stone tablet" and "Stone Tablet" in inventory:
                     print("You place the Stone Tablet into the slot.")
                     print("The stone door opens. You escaped the chamber!")
-                    return health, inventory, False
-
+                    return health, inventory
                 else:
                     print("The door is still locked. Try using the Stone Tablet.")
 
