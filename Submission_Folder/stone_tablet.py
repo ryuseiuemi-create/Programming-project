@@ -1,9 +1,8 @@
-
 # Author: FAN Chunyu
 # PBL Project - Step 3: Claiming the Stone Tablet
 
-from health_inventory import*
-from ascii_art import*
+from Health_Bar_Inventory import*
+from ASCII_art import*
 
 
 def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
@@ -72,3 +71,10 @@ def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
 
     print("GAME OVER!")
     return health, "", False
+
+
+
+health = 100
+inventory = []
+
+stoneTabletPuzzle(health, inventory)
