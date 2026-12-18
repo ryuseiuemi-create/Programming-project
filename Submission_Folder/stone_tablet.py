@@ -73,8 +73,7 @@ def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
     return health, "", False
 
 
-
-health = 100
-inventory = []
-
-stoneTabletPuzzle(health, inventory)
+def test_play():
+    health = 100
+    inventory = []
+    stoneTabletPuzzle(health, inventory)
