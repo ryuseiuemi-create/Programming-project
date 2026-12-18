@@ -7,7 +7,7 @@ from ASCII_art import*
 
 def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
     if health <= 0:
-        return health, "", False
+        return health, inventory
 
     print("\n========== STEP 3: STONE TABLET ==========")
     print("With the lamp, you discover an ancient stone tablet.")
@@ -55,7 +55,7 @@ def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
                 ).lower()
 
                 if action == "exit game":
-                    return health, "", True
+                    return health, inventory
 
                 elif action == "use stone tablet" and "Stone Tablet" in inventory:
                     print("You place the Stone Tablet into the slot.")
@@ -70,7 +70,7 @@ def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
             health = take_damage(health)
 
     print("GAME OVER!")
-    return health, "", False
+    return health, inventory
 
 
 def test_play():
