@@ -5,6 +5,8 @@ from Health_Bar_Inventory import*
 from ASCII_art import*
 
 while True:
+    HP = 100
+    inventory = []
     key_list = treasure_keys()
     name = input("Enter your name!: ")
     match = player_check()
