@@ -1,3 +1,5 @@
+from Health_Bar_Inventory import*
+from ASCII_art import*
 
 def chapter_2(health, inventory):
       
