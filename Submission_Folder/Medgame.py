@@ -1,5 +1,6 @@
-from Health_Bar_Inventory import*
-from ASCII_art import*
+from Health_Bar_Inventory import *
+from ASCII_art import *
+
 
 def chapter_2(health, inventory):
     print("===================================")
@@ -10,7 +11,8 @@ def chapter_2(health, inventory):
 
     print("The pyramid is dark and difficult to see through. However, a message on the wall reveals that a magical"
           " lamp exists to guide you to the hidden treasure.")
-    print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will operate to kill you")
+    print(
+        "However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will operate to kill you")
     get_player_input("Press ENTER to continue...", health, inventory)
 
     print("")
@@ -34,7 +36,7 @@ def chapter_2(health, inventory):
     get_player_input("Press ENTER to continue...", health, inventory)
 
     # NOUN QUESTIONS
-      
+    show_wall_puzzle()
     print("========== NOUNS ==========")
     print("A noun is a person, place, animal, or thing.")
 
@@ -54,7 +56,6 @@ def chapter_2(health, inventory):
         health = take_damage(health)
         noun_1 = "Cairo"
 
-    print("HP:", health)
     print("")
 
     if health > 0:
@@ -68,7 +69,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             noun_2 = "jupiter"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
@@ -82,7 +82,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             noun_3 = "lion"
 
-        print("HP:", health)
         print("")
 
     # ADJECTIVE QUESTIONS
@@ -102,7 +101,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             adjective_1 = "cold"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
@@ -116,7 +114,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             adjective_2 = "brave"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
@@ -130,7 +127,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             adjective_3 = "huge"
 
-        print("HP:", health)
         print("")
 
     # VERB QUESTIONS
@@ -150,7 +146,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             verb_1 = "run"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
@@ -164,7 +159,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             verb_2 = "open"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
@@ -178,7 +172,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             verb_3 = "eat"
 
-        print("HP:", health)
         print("")
 
     # ADVERB QUESTIONS
@@ -198,7 +191,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             adverb_1 = "quietly"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
@@ -212,11 +204,11 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             adverb_2 = "slowly"
 
-        print("HP:", health)
         print("")
 
     if health > 0:
-        answer = get_player_input("Q12. How do you do something if you pay close attention to every detail? ", health, inventory)
+        answer = get_player_input("Q12. How do you do something if you pay close attention to every detail? ", health,
+                                  inventory)
 
         if answer.lower() == "carefully":
             print("Correct!")
@@ -226,7 +218,6 @@ def chapter_2(health, inventory):
             health = take_damage(health)
             adverb_3 = "carefully"
 
-        print("HP:", health)
         print("")
 
     # GAME RESULT
@@ -236,7 +227,8 @@ def chapter_2(health, inventory):
     if health <= 0:
 
         print("GAME OVER! YOU DIED NO ONE REMEMBERS YOU!!!")
-        print("You ran out of HP and could not find the magic lamp, and got killed by the traps. Better luck next time...")
+        print(
+            "You ran out of HP and could not find the magic lamp, and got killed by the traps. Better luck next time...")
 
     else:
 
@@ -292,6 +284,7 @@ def chapter_2(health, inventory):
 
         print("")
         print("You discovered a mysterious lamp!")
+        show_lamp()
 
         if "Magic Lamp" not in inventory:
             inventory.append("Magic Lamp")
@@ -304,3 +297,8 @@ def chapter_2(health, inventory):
         print("========== GAME END ==========")
 
     return health, inventory
+
+def test_play():
+    health = 100
+    inventory = []
+    chapter_2(health, inventory)
