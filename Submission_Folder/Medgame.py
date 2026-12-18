@@ -6,13 +6,13 @@ def chapter_2(health, inventory):
     print("===================================")
     print(" Chapter 2 Solve the Puzzle to get the lamp")
     print("===================================")
-    get_player_input("Press ENTER to start...")
+    get_player_input("Press ENTER to start...", health, inventory)
     print("")
 
     print("The pyramid is dark and difficult to see through. However, a message on the wall reveals that a magical"
           " lamp exists to guide you to the hidden treasure.")
     print("However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will operate to kill you")
-    get_player_input("Press ENTER to continue...")
+    get_player_input("Press ENTER to continue...", health, inventory)
 
     print("")
     print("Mission:")
@@ -20,7 +20,7 @@ def chapter_2(health, inventory):
     print("Use the lamp to discover the treasure hidden inside the pyramid!")
     print("")
 
-    get_player_input("Press ENTER to continue...")
+    get_player_input("Press ENTER to continue...", health, inventory)
 
     # INITIALIZE HP AND INVENTORY
 
@@ -32,7 +32,7 @@ def chapter_2(health, inventory):
     print("Type 'help' anytime to check your health and inventory.")
     print("")
 
-    get_player_input("Press ENTER to continue...")
+    get_player_input("Press ENTER to continue...", health, inventory)
 
     # NOUN QUESTIONS
 
@@ -287,7 +287,7 @@ def chapter_2(health, inventory):
         # GET THE MAGIC LAMP
 
         print("")
-        get_player_input("Press ENTER to continue...")
+        get_player_input("Press ENTER to continue...", health, inventory)
 
         print("The gate opened for the hidden lamp.")
 
