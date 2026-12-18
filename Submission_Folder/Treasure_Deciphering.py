@@ -1,3 +1,5 @@
+from Health_Bar_Inventory import*
+from ASCII_art import*
 
 def treasure_keys():
     '''Import random, Give item keys, and Generate treasure door passcode'''
@@ -25,7 +27,7 @@ def load_saved_data():
                 saved_data[player_name][key.strip()] = int(value.strip())
     return saved_data
 
-def player_check():
+def player_check(name):
     '''Check the players play history'''
     while True:
         player_check = input("Have you played this game on this device before? (y/n): ")
@@ -33,7 +35,7 @@ def player_check():
         if player_check == "y":
             with open("SavedData.txt", "r", encoding = "UTF-8") as player_history:
                 for line in player_history:
-                    if name in line:
+                    if line.strip() == name + ":":
                         match += 1
             break
         elif player_check == "n":
@@ -58,31 +60,36 @@ def inherit_record(name, match, saved_data):
                 print("Please enter y or n")
     return "n"
 
-def unlock_treasure_door(key_list):
+def unlock_treasure_door(key_list, health, inventory):
     '''Check the passcode and unlock the treasure door'''
-    while True:
-        treasure_door_guess = input("Enter a passcode: ")
+    while health > 0:
+        treasure_door_guess = get_player_input("Enter a passcode: ", health, inventory)
 
         if key_list[2] == treasure_door_guess:
             print("Passcode match!")
             print("You claimed a treasure! You Win!")
+            inventory.append("Treasure")
+            save_inventory(inventory)
+            show_treasure()
             break
         else:
             print("The door did not open... Try again!")
-            print("-10 HP")
-            deduct_hp()
+            print("-20 HP")
+            health = take_damage(health)
+    return health, inventory
 
 def ask_replay():
     '''Ask whether the player wants to play again'''
     while True:
-        continue_decision = input("Would you like to try again? y/n: ")
+        continue_decision = input("Would you like to try again? Continue/Exit game: ").strip().capitalize()
 
-        if continue_decision == "n":
+        if continue_decision == "Exit game":
             print("Thank you for playing this game! See you next time!")
-            return False
+            show_goodbye()
+            return "exit game"
 
-        elif continue_decision == "y":
+        elif continue_decision == "Continue":
             return True
 
         else:
-            print("Invalid input! Please choose y or n!")
+            print("Invalid input! Please type in Continue or Exit game!")
