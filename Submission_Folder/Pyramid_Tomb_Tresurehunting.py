@@ -16,7 +16,7 @@ while True:
     inherit_choice = inherit_record(name, match, saved_data)
     show_character()
     show_entrance()
-    
+
     HP, inventory = chapter_2(HP, inventory)
     if HP > 0 and "Magic Lamp" in inventory:
         print(f"You earned a Lamp! You see a number {key_list[0]} on the back!")
