@@ -2,11 +2,11 @@
 # Author: FAN Chunyu
 # PBL Project - Step 3: Claiming the Stone Tablet
 
-from health_inventory import get_player_input, take_damage, save_inventory
-from ascii_art import show_tablet, show_number_chart, show_stone_tablet_found
+from health_inventory import*
+from ascii_art import*
 
 
-def stoneTabletPuzzle(health, inventory, file_name="status.txt"):
+def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
     if health <= 0:
         return health, "", False
 
