@@ -14,6 +14,8 @@ while True:
     saved_data = load_saved_data()
 
     inherit_choice = inherit_record(name, match, saved_data)
+    show_character()
+    show_entrance()
 
     print(f"You earned a Lamp! You see a number {key_list[0]} on the back!")
     print(f"You earned a Stone Tablet! You see a number {key_list[1]} on the back!")
