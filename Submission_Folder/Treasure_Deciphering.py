@@ -93,3 +93,24 @@ def ask_replay():
 
         else:
             print("Invalid input! Please type in Continue or Exit game!")
+
+def update_record(name, saved_data, HP, inherit_choice):
+    '''Update the player's record'''
+
+    if name not in saved_data or inherit_choice == "n":
+        saved_data[name] = {
+            "Highest Record:HP": 0,
+            "Game Cleared": 0,
+            "Game Failed": 0
+        }
+
+    if HP > 0:
+        saved_data[name]["Game Cleared"] += 1
+
+        if HP > saved_data[name]["Highest Record:HP"]:
+            saved_data[name]["Highest Record:HP"] = HP
+
+    else:
+        saved_data[name]["Game Failed"] += 1
+
+    return saved_data
