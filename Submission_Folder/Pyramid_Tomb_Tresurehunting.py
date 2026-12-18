@@ -10,7 +10,7 @@ while True:
     key_list = treasure_keys()
     show_title()
     name = input("Enter your name!: ")
-    match = player_check()
+    match = player_check(name)
     saved_data = load_saved_data()
 
     inherit_choice = inherit_record(name, match, saved_data)
