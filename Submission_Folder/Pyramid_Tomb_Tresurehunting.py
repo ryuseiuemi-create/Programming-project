@@ -20,6 +20,7 @@ while True:
     HP, inventory = chapter_2(HP, inventory)
     if HP > 0 and "Magic Lamp" in inventory:
         print(f"You earned a Lamp! You see a number {key_list[0]} on the back!")
+        HP, secret, exit_requested = stoneTabletPuzzle(HP, inventory)
     
     if HP > 0 and "Stone Tablet" in inventory:
         print(f"You earned a Stone Tablet! You see a number {key_list[1]} on the back!")
