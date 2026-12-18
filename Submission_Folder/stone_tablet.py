@@ -31,7 +31,7 @@ def stoneTabletPuzzle(health, inventory, file_name="Status.txt"):
         )
 
         if answer.lower() == "exit game":
-            return health, "", True
+            return health, inventory
 
         elif answer.lower() == "hint":
             show_number_chart()
