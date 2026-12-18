@@ -119,7 +119,7 @@ def show_stone_tablet_found():
 # =========================================================
 def show_door(inventory):
 #Step 4: the door looks different depending on the items you have
-    if "Lamp" not in inventory:
+    if "Magic Lamp" not in inventory:
         print(r"""
           . . . . . . . . . . . . .
           .                       .
