@@ -13,7 +13,6 @@ while True:
     name = input("Enter your name!: ")
     match = player_check(name)
     saved_data = load_saved_data()
-
     inherit_choice = inherit_record(name, match, saved_data)
     show_character()
     show_entrance()
