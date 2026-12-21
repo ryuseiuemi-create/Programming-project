@@ -36,7 +36,6 @@ while True:
         show_victory()
         
     saved_data = update_record(name, saved_data, HP, inherit_choice)
-
     show_score(name, saved_data, HP)
     save_game_data(saved_data)
 
