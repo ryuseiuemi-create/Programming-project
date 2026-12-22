@@ -1,25 +1,26 @@
+
 from Health_Bar_Inventory import *
 from ASCII_art import *
 
 
 def chapter_2(health, inventory):
     print("===================================")
-    print(" Chapter 1 Solve the Puzzle to get the lamp")
+    print(" Chapter 2: Solve the Puzzle to Get the Lamp")
     print("===================================")
+
+    player_name = input("Enter your name, adventurer: ")
+
+    print("")
+    print("Welcome to the pyramid, " + player_name + "!")
+    print("Your adventure begins now...")
+    print("")
+
     get_player_input("Press ENTER to start...", health, inventory)
-    print("")
-
-    print("The pyramid is dark and difficult to see through. However, a message on the wall reveals that a magical"
-          " lamp exists to guide you to the hidden treasure.")
-    print(
-        "However theres many traps towards the lamp, and you must answer some questions or else a hidden trap will operate to kill you")
-    get_player_input("Press ENTER to continue...", health, inventory)
 
     print("")
-    print("Mission:")
-    print("Solve the 12 questions to obtain the lamp.")
-    print("Use the lamp to discover the treasure hidden inside the pyramid!")
-    print("")
+    print("The pyramid is dark and difficult to see through. However, a message on the wall reveals that a magical lamp exists to guide you to the hidden treasure.")
+
+    print("However, there are many traps towards the lamp. You must answer questions or a hidden trap will operate.")
 
     get_player_input("Press ENTER to continue...", health, inventory)
 
