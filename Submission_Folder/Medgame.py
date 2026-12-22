@@ -7,7 +7,6 @@ def chapter_1(health, inventory):
     print("===================================")
     print(" Chapter 1: Solve the Puzzle to Get the Lamp")
     print("===================================")
-    player_name = input("Enter your name, adventurer: ")
 
 
     get_player_input("Press ENTER to start...", health, inventory)
@@ -299,10 +298,3 @@ def test_play():
     inventory = []
     chapter_1(health, inventory)
 
-def test_play():
-    health = 100
-    inventory = []
-    chapter_1(health, inventory)
-
-
-test_play()
