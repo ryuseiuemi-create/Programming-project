@@ -42,11 +42,11 @@ def chapter_2(health, inventory):
 
     answer = get_player_input("Q1. What is the capital city of Egypt? ", health, inventory)
 
-    if answer.lower() == "cairo":
+    if answer== "cairo":
         print("Correct!")
         noun_1 = "Cairo"
 
-    elif answer.lower() == "skip":
+    elif answer== "skip":
         print("You skipped the question!")
         print("The correct answer was Cairo.")
         noun_1 = "Cairo"
@@ -61,7 +61,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q2. What is the largest planet in our solar system? ", health, inventory)
 
-        if answer.lower() == "jupiter":
+        if answer == "jupiter":
             print("Correct!")
             noun_2 = "jupiter"
         else:
@@ -74,7 +74,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q3. What animal is traditionally called the king of the jungle? ", health, inventory)
 
-        if answer.lower() == "lion":
+        if answer == "lion":
             print("Correct!")
             noun_3 = "lion"
         else:
@@ -93,7 +93,7 @@ def chapter_2(health, inventory):
 
         answer = get_player_input("Q4. What is the opposite of hot? ", health, inventory)
 
-        if answer.lower() == "cold":
+        if answer == "cold":
             print("Correct!")
             adjective_1 = "cold"
         else:
@@ -106,7 +106,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q5. What word describes someone who is not afraid? ", health, inventory)
 
-        if answer.lower() == "brave":
+        if answer == "brave":
             print("Correct!")
             adjective_2 = "brave"
         else:
@@ -119,7 +119,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q6. What is the opposite of tiny? ", health, inventory)
 
-        if answer.lower() == "huge":
+        if answer == "huge":
             print("Correct!")
             adjective_3 = "huge"
         else:
@@ -138,7 +138,7 @@ def chapter_2(health, inventory):
 
         answer = get_player_input("Q7. What do you do when you move faster than walking? ", health, inventory)
 
-        if answer.lower() == "run":
+        if answer == "run":
             print("Correct!")
             verb_1 = "run"
         else:
@@ -151,7 +151,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q8. What do you do to a door to allow yourself to enter? ", health, inventory)
 
-        if answer.lower() == "open":
+        if answer== "open":
             print("Correct!")
             verb_2 = "open"
         else:
@@ -164,7 +164,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q9. What do you do when you consume food? ", health, inventory)
 
-        if answer.lower() == "eat":
+        if answer== "eat":
             print("Correct!")
             verb_3 = "eat"
         else:
@@ -183,7 +183,7 @@ def chapter_2(health, inventory):
 
         answer = get_player_input("Q10. How do you move if you make almost no noise? ", health, inventory)
 
-        if answer.lower() == "quietly":
+        if answer == "quietly":
             print("Correct!")
             adverb_1 = "quietly"
         else:
@@ -196,7 +196,7 @@ def chapter_2(health, inventory):
     if health > 0:
         answer = get_player_input("Q11. How do you move if you are not moving fast? ", health, inventory)
 
-        if answer.lower() == "slowly":
+        if answer == "slowly":
             print("Correct!")
             adverb_2 = "slowly"
         else:
@@ -210,7 +210,7 @@ def chapter_2(health, inventory):
         answer = get_player_input("Q12. How do you do something if you pay close attention to every detail? ", health,
                                   inventory)
 
-        if answer.lower() == "carefully":
+        if answer== "carefully":
             print("Correct!")
             adverb_3 = "carefully"
         else:
@@ -302,3 +302,11 @@ def test_play():
     health = 100
     inventory = []
     chapter_2(health, inventory)
+
+def test_play():
+    health = 100
+    inventory = []
+    chapter_2(health, inventory)
+
+
+test_play()
