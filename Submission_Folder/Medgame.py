@@ -15,10 +15,6 @@ def chapter_1(health, inventory):
     print("")
     player_name = input("Enter your name, adventurer: ")
 
-    print("")
-    print("Welcome to the pyramid, " + player_name + "!")
-    print("Your adventure begins now...")
-    print("")
 
     get_player_input("Press ENTER to start...", health, inventory)
 
