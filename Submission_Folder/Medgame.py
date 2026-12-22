@@ -52,9 +52,9 @@ def chapter_2(health, inventory):
         noun_1 = "beast"
 
     else:
-        print("Wrong! The answer was Cairo. You just got hit by a poison arrow!")
+        print("Wrong! The answer was beast. You just got hit by a poison arrow!")
         health = take_damage(health)
-        noun_1 = "Cairo"
+        noun_1 = "beast"
 
     print("")
 
