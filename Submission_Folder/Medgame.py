@@ -4,7 +4,7 @@ from ASCII_art import *
 
 def chapter_2(health, inventory):
     print("===================================")
-    print(" Chapter 2 Solve the Puzzle to get the lamp")
+    print(" Chapter 1 Solve the Puzzle to get the lamp")
     print("===================================")
     get_player_input("Press ENTER to start...", health, inventory)
     print("")
