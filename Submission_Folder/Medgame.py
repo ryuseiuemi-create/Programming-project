@@ -3,11 +3,16 @@ from Health_Bar_Inventory import *
 from ASCII_art import *
 
 
-def chapter_2(health, inventory):
+def chapter_1(health, inventory):
     print("===================================")
-    print(" Chapter 2: Solve the Puzzle to Get the Lamp")
+    print(" Chapter 1: Solve the Puzzle to Get the Lamp")
     print("===================================")
+    player_name = input("Enter your name, adventurer: ")
 
+    print("")
+    print("Welcome to the pyramid, " + player_name + "!")
+    print("Your adventure begins now...")
+    print("")
     player_name = input("Enter your name, adventurer: ")
 
     print("")
@@ -302,12 +307,12 @@ def chapter_2(health, inventory):
 def test_play():
     health = 100
     inventory = []
-    chapter_2(health, inventory)
+    chapter_1(health, inventory)
 
 def test_play():
     health = 100
     inventory = []
-    chapter_2(health, inventory)
+    chapter_1(health, inventory)
 
 
 test_play()
