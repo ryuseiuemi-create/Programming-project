@@ -40,16 +40,16 @@ def chapter_2(health, inventory):
     print("========== NOUNS ==========")
     print("A noun is a person, place, animal, or thing.")
 
-    answer = get_player_input("Q1. What is the capital city of Egypt? ", health, inventory)
+    answer = get_player_input("Q1. What do you call a large animal strating with letter B? ", health, inventory)
 
-    if answer== "cairo":
+    if answer== "beast":
         print("Correct!")
-        noun_1 = "Cairo"
+        noun_1 = "beast"
 
     elif answer== "skip":
         print("You skipped the question!")
-        print("The correct answer was Cairo.")
-        noun_1 = "Cairo"
+        print("The correct answer was beast.")
+        noun_1 = "beast"
 
     else:
         print("Wrong! The answer was Cairo. You just got hit by a poison arrow!")
