@@ -17,7 +17,7 @@ while True:
     show_character()
     show_entrance()
 
-    HP, inventory = chapter_2(HP, inventory)
+    HP, inventory = chapter_1(HP, inventory)
     if HP > 0 and "Magic Lamp" in inventory:
         print(f"You see a number {key_list[0]} on the back of the Lamp!")
         HP, inventory = stoneTabletPuzzle(HP, inventory)
